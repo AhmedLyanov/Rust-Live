@@ -116,7 +116,6 @@ export function FeaturedStreams() {
         ))}
       </div>
 
-      {/* Разделитель с кнопкой Show more как на макете */}
       <div className="relative my-2 flex items-center justify-center">
         <div className="h-px w-full bg-border-subtle" />
         <button

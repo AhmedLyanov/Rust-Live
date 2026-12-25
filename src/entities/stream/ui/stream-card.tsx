@@ -15,7 +15,6 @@ export function StreamCard({ stream }: StreamCardProps) {
 
   return (
     <Link href={`/${stream.username}`} className="group flex flex-col gap-2.5">
-      {/* Превью трансляции 16:9 */}
       <div className="relative aspect-video w-full overflow-hidden rounded-thumbnail border border-border-subtle bg-bg-surface-raised transition-transform duration-200 ">
         {stream.thumbnailUrl && !imgError ? (
           <img
@@ -32,8 +31,6 @@ export function StreamCard({ stream }: StreamCardProps) {
             </Typography>
           </div>
         )}
-
-        {/* Бейдж LIVE слева сверху */}
         {stream.isLive && (
           <Badge
             variant="live"
@@ -44,7 +41,6 @@ export function StreamCard({ stream }: StreamCardProps) {
           </Badge>
         )}
 
-        {/* Счетчик зрителей справа сверху */}
         <span className="absolute top-2.5 right-2.5 rounded-badge bg-bg-scrim px-2 py-0.5 text-[11px] font-medium text-fg-primary backdrop-blur-xs">
           {stream.viewers.toLocaleString("en-US")} viewers
         </span>
@@ -76,7 +72,6 @@ export function StreamCard({ stream }: StreamCardProps) {
             {stream.username}
           </Typography>
 
-          {/* Категория и теги */}
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             <span className="rounded-badge bg-bg-surface-raised px-2 py-0.5 text-[11px] font-medium text-fg-secondary">
               {stream.category}
