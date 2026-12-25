@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+    /* bg - canvas & surfaces */
+    --color-bg-canvas: #000000;
+    --color-bg-surface: #0f0f13;
+    --color-bg-surface-raised: #1e1e24;
+    --color-bg-surface-overlay: #1e1e24;
+    --color-bg-surface-sunken: #16161b;
+    --color-bg-surface-inverse: #ffffff;
+
+    /* bg - inputs */
+    --color-bg-input: #16161b;
+    --color-bg-input-disabled: #0f0f13;
+
+    /* bg - states (Dark: hex + alpha %) */
+    --color-bg-hover: #ffffff14; /* 8% */
+    --color-bg-pressed: #ffffff1f; /* 12% */
+    --color-bg-selected: #e4572e29; /* 16% */
+    --color-bg-disabled: #1e1e24;
+    --color-bg-scrim: #00000099; /* 60% */
+    --color-bg-skeleton: #ffffff14; /* 8% */
+
+    /* bg - brand (#e4572e) */
+    --color-bg-brand: #e4572e;
+    --color-bg-brand-hover: #f0714a;
+    --color-bg-brand-pressed: #c4431d;
+
+    /* ==================== border ==================== */
+    --color-border-subtle: #ffffff14;
+    --color-border-default: #2c2c35;
+    --color-border-strong: #40404a;
+    --color-border-input: #2c2c35;
+    --color-border-inverse: #ffffff;
+    --color-border-disabled: #1e1e24;
+
+    --color-border-brand: #e4572e;
+    --color-border-focus: #e4572e;
+    --color-border-danger: #ff2d2e;
+    --color-border-success: #5eff5a;
+    --color-border-warning: #ffa63f;
+
+    /* border - width */
+    --border-width-hairline: 1px;
+    --border-width-thick: 2px;
+    --border-width-focus: 2px;
+
+    /* ==================== fg ==================== */
+    --color-fg-primary: #ffffff;
+    --color-fg-secondary: #a9a9b7;
+    --color-fg-tertiary: #8a8a98;
+    --color-fg-placeholder: #70707c;
+    --color-fg-disabled: #5b5b65;
+    --color-fg-inverse: #0f0f13;
+    --color-fg-brand: #f0714a;
+    --color-fg-on-brand: #ffffff;
+    --color-fg-on-accent: #ffffff;
+    --color-fg-on-live: #05050f;
+    --color-fg-on-danger: #ffffff;
+    --color-fg-link: #f0714a;
+    --color-fg-link-hover: #f58c6c;
+    --color-fg-success: #5eff5a;
+    --color-fg-danger: #ff5859;
+    --color-fg-warning: #ffa63f;
+    --color-fg-info: #7a94ff;
+    --color-fg-live: #5eff5a;
+    --color-fg-accent: #b68cff;
+
+    /* ==================== icon ==================== */
+    --color-icon-primary: #ffffff;
+    --color-icon-secondary: #a9a9b7;
+    --color-icon-tertiary: #8a8a98;
+    --color-icon-disabled: #5b5b65;
+    --color-icon-brand: #e4572e;
+    --color-icon-on-brand: #ffffff;
+    --color-icon-success: #5eff5a;
+    --color-icon-danger: #ff5859;
+    --color-icon-warning: #ffa63f;
+    --color-icon-inverse: #0f0f13;
+    --color-icon-info: #7a94ff;
+
+    /* ==================== radius ==================== */
+    --radius-control: 6px;
+    --radius-input: 6px;
+    --radius-badge: 4px;
+    --radius-card: 8px;
+    --radius-surface: 12px;
+    --radius-modal: 12px;
+    --radius-thumbnail: 8px;
+    --radius-pill: 999px;
+    --radius-avatar: 999px;
+
+    /* ==================== size / control ==================== */
+    --spacing-control-xs: 24px;
+    --spacing-control-sm: 28px;
+    --spacing-control-md: 32px;
+    --spacing-control-lg: 40px;
+    --spacing-control-xl: 48px;
+
+    /* ==================== size / avatar ==================== */
+    --spacing-avatar-2xs: 24px;
+    --spacing-avatar-xs: 32px;
+    --spacing-avatar-sm: 40px;
+    --spacing-avatar-md: 48px;
+    --spacing-avatar-lg: 64px;
+    --spacing-avatar-xl: 96px;
+
+    /* ==================== size / icon ==================== */
+    --spacing-icon-xs: 12px;
+    --spacing-icon-sm: 16px;
+    --spacing-icon-md: 20px;
+    --spacing-icon-lg: 24px;
+    --spacing-icon-xl: 32px;
+
+    /* ==================== logo ==================== */
+    --color-logo-shell: #333e48;
+    --color-logo-shell-light: #3e4a57;
+    --color-logo-mic: #ffa400;
+}
