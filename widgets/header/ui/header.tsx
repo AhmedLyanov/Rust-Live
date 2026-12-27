@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { MoreVertical } from "lucide-react";
+import { MoreVertical, Video } from "lucide-react";
 import {
   Show,
   SignInButton,
@@ -16,7 +16,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 flex h-14 w-full items-center justify-between border-b border-border-subtle bg-bg-surface px-4">
-
       <div className="flex items-center gap-5">
         <Link href="/" className="shrink-0">
           <Logo variant="full" size="sm" />
@@ -61,7 +60,15 @@ export function Header() {
             </Button>
           </SignUpButton>
         </Show>
+
         <Show when="signed-in">
+          <Link href="/dashboard">
+            <Button variant="secondary" size="sm">
+              <Video className="h-icon-xs w-icon-xs text-icon-brand" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Button>
+          </Link>
+
           <UserButton />
         </Show>
       </div>
