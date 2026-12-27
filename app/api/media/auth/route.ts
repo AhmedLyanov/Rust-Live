@@ -28,11 +28,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid stream key" }, { status: 401 });
     }
 
-
     if (action === "publish") {
       await db.stream.update({
         where: { id: stream.id },
-        data: { isLive: true },
+        data: {
+          isLive: true,
+          thumbnailUrl: `/previews/${streamKey}.jpg`,
+        },
       });
     }
 
