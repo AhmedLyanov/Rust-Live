@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChannelPage } from "@/src/pages/channel";
+import { ChannelPage } from "@/pages/channel";
 
 interface PageProps {
   params: Promise<{ username: string }>;

@@ -1,7 +1,10 @@
+import { ClerkProvider } from "@clerk/nextjs";
+import { dark } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import { Header } from "@/src/widgets/header";
-import "@/src/shared/styles/globals.css";
+import { Header } from "@/widgets/header";
+import { syncCurrentUser } from "@/entities/user"
+import "@/shared/styles/globals.css";
 
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
@@ -25,16 +28,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  await syncCurrentUser();
   return (
     <html lang="ru" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-bg-canvas font-sans text-fg-primary antialiased">
-        <Header />
-        {children}
+        <ClerkProvider
+          appearance={{
+            theme: dark,
+          }}
+        >
+          <Header />
+          {children}
+        </ClerkProvider>
       </body>
     </html>
   );

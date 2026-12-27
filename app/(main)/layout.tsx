@@ -1,4 +1,4 @@
-import { Sidebar } from "@/src/widgets/sidebar";
+import { Sidebar } from "@/widgets/sidebar";
 
 export default function MainLayout({
   children,
