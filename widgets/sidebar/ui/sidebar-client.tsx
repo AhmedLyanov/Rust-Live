@@ -40,70 +40,80 @@ export function SidebarClient({ channels }: SidebarClientProps) {
       {!collapsed && (
         <div className="mb-1 flex items-center justify-between px-3 py-1.5">
           <Typography variant="overline" color="tertiary">
-            Recommended
+            Following
           </Typography>
           <ChevronDown className="h-icon-xs w-icon-xs text-icon-tertiary" />
         </div>
       )}
 
       <div className="flex-1 overflow-y-auto px-1.5">
-        <div className="flex flex-col gap-0.5">
-          {visibleChannels.map((channel) => (
-            <Link
-              key={channel.id}
-              href={`/${channel.username}`}
-              title={`${channel.username} — ${channel.isLive ? channel.category : "Offline"}`}
-              className={`flex items-center rounded-control p-1.5 transition-colors hover:bg-bg-hover ${
-                collapsed ? "justify-center" : "justify-between gap-2.5"
-              }`}
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <Avatar
-                  src={channel.avatarUrl}
-                  alt={channel.username}
-                  size="xs"
-                  status={channel.isLive ? "live" : "offline"}
-                />
+        {visibleChannels.length === 0 ? (
+          !collapsed && (
+            <div className="px-2 py-3">
+              <Typography variant="caption" color="tertiary">
+                No followed channels yet
+              </Typography>
+            </div>
+          )
+        ) : (
+          <div className="flex flex-col gap-0.5">
+            {visibleChannels.map((channel) => (
+              <Link
+                key={channel.id}
+                href={`/${channel.username}`}
+                title={`${channel.username} — ${channel.isLive ? channel.category : "Offline"}`}
+                className={`flex items-center rounded-control p-1.5 transition-colors hover:bg-bg-hover ${
+                  collapsed ? "justify-center" : "justify-between gap-2.5"
+                }`}
+              >
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Avatar
+                    src={channel.avatarUrl}
+                    alt={channel.username}
+                    size="xs"
+                    status={channel.isLive ? "live" : "offline"}
+                  />
 
-                {!collapsed && (
-                  <div className="min-w-0 flex-1">
-                    <Typography
-                      variant="label-lg"
-                      color={channel.isLive ? "primary" : "tertiary"}
-                      className="block truncate"
-                    >
-                      {channel.username}
-                    </Typography>
-                    <Typography
-                      variant="caption"
-                      color="tertiary"
-                      className="mt-0.5 block truncate"
-                    >
-                      {channel.isLive ? channel.category : "Offline"}
-                    </Typography>
-                  </div>
-                )}
-              </div>
-
-              {!collapsed && (
-                <div className="shrink-0">
-                  {channel.isLive ? (
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-pill bg-fg-live" />
-                      <Typography variant="caption" color="secondary">
-                        LIVE
+                  {!collapsed && (
+                    <div className="min-w-0 flex-1">
+                      <Typography
+                        variant="label-lg"
+                        color={channel.isLive ? "primary" : "tertiary"}
+                        className="block truncate"
+                      >
+                        {channel.username}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        color="tertiary"
+                        className="mt-0.5 block truncate"
+                      >
+                        {channel.isLive ? channel.category : "Offline"}
                       </Typography>
                     </div>
-                  ) : (
-                    <Typography variant="caption" color="tertiary">
-                      Offline
-                    </Typography>
                   )}
                 </div>
-              )}
-            </Link>
-          ))}
-        </div>
+
+                {!collapsed && (
+                  <div className="shrink-0">
+                    {channel.isLive ? (
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-pill bg-fg-live" />
+                        <Typography variant="caption" color="secondary">
+                          LIVE
+                        </Typography>
+                      </div>
+                    ) : (
+                      <Typography variant="caption" color="tertiary">
+                        Offline
+                      </Typography>
+                    )}
+                  </div>
+                )}
+              </Link>
+            ))}
+          </div>
+        )}
 
         {!collapsed && channels.length > 7 && (
           <button

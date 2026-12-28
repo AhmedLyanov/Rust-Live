@@ -14,7 +14,7 @@ export function FeaturedStreamsList({ streams }: FeaturedStreamsListProps) {
 
   if (streams.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center gap-2 rounded-card border border-border-subtle bg-bg-surface py-12 text-center">
+      <div className="flex flex-col items-center justify-center gap-2  py-12 text-center">
         <Radio className="h-icon-lg w-icon-lg text-icon-tertiary" />
         <Typography variant="body-md-strong" color="primary">
           No live streams right now

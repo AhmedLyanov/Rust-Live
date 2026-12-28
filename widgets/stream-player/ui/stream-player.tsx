@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Hls from "hls.js";
-import { CheckCircle2, Heart, Maximize, Tv, Volume2, VolumeX } from "lucide-react";
+import { CheckCircle2, Maximize, Tv, Volume2, VolumeX } from "lucide-react";
 import { Avatar, Badge, Button, Typography } from "@/shared/ui";
+import { FollowButton } from "@/features/follow-channel";
 
 interface StreamPlayerProps {
+  targetUserId: string;
   username: string;
   avatarUrl?: string;
   title: string;
@@ -13,9 +15,12 @@ interface StreamPlayerProps {
   isLive: boolean;
   hlsUrl: string | null;
   followersCount: number;
+  initialIsFollowing: boolean;
+  isOwnChannel: boolean;
 }
 
 export function StreamPlayer({
+  targetUserId,
   username,
   avatarUrl,
   title,
@@ -23,10 +28,11 @@ export function StreamPlayer({
   isLive,
   hlsUrl,
   followersCount,
+  initialIsFollowing,
+  isOwnChannel,
 }: StreamPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [isFollowed, setIsFollowed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -143,18 +149,11 @@ export function StreamPlayer({
           </div>
         </div>
 
-        <Button
-          variant={isFollowed ? "secondary" : "primary"}
-          size="md"
-          onClick={() => setIsFollowed((prev) => !prev)}
-        >
-          <Heart
-            className={`h-icon-sm w-icon-sm ${
-              isFollowed ? "fill-current text-fg-brand" : ""
-            }`}
-          />
-          <span>{isFollowed ? "Following" : "Follow"}</span>
-        </Button>
+        <FollowButton
+          targetUserId={targetUserId}
+          initialIsFollowing={initialIsFollowing}
+          isOwnChannel={isOwnChannel}
+        />
       </div>
 
       <div className="mt-4 rounded-card border border-border-subtle bg-bg-surface p-4">
