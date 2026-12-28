@@ -42,7 +42,6 @@ export function SidebarClient({ channels }: SidebarClientProps) {
           <Typography variant="overline" color="tertiary">
             Following
           </Typography>
-          <ChevronDown className="h-icon-xs w-icon-xs text-icon-tertiary" />
         </div>
       )}
 

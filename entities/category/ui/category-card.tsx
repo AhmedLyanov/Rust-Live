@@ -15,7 +15,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
 
   return (
     <Link
-      href={`/category/${category.slug}`}
+      href={`/?category=${encodeURIComponent(category.title)}`}
       className="group flex flex-col gap-2"
     >
       {/* Вертикальная обложка 3:4 */}
@@ -50,7 +50,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
         <div className="mt-1 flex items-center gap-1.5">
           <span className="h-2 w-2 shrink-0 rounded-pill bg-fg-live" />
           <Typography variant="caption" color="secondary">
-            {category.viewers.toLocaleString("en-US")} viewers
+            {category.viewers} {category.viewers === 1 ? "live stream" : "live streams"}
           </Typography>
         </div>
 

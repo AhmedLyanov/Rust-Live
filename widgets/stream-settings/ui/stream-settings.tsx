@@ -242,17 +242,19 @@ export function StreamSettings({
           <Typography variant="label-md" color="secondary">
             Category
           </Typography>
-          <select
+          <input
             value={category}
             onChange={(e) => setCategory(e.target.value)}
+            list="stream-categories"
             className="h-control-md w-full rounded-input border border-border-input bg-bg-input px-3 text-sm text-fg-primary focus:border-border-focus focus:outline-none"
-          >
+          />
+          <datalist id="stream-categories">
             {CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
                 {cat}
               </option>
             ))}
-          </select>
+          </datalist>
         </div>
 
         <div className="flex items-center justify-end gap-3 pt-2">

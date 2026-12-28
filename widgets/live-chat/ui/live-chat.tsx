@@ -94,18 +94,6 @@ export function LiveChat({ channelUsername, currentUsername }: LiveChatProps) {
 
   return (
     <aside className="flex h-[500px] w-full shrink-0 flex-col border-t border-border-subtle bg-bg-surface lg:sticky lg:top-14 lg:h-[calc(100vh-3.5rem)] lg:w-80 lg:border-t-0 lg:border-l">
-      <div className="flex h-11 shrink-0 items-center justify-between border-b border-border-subtle px-4">
-        <Typography variant="overline" color="primary">
-          Stream Chat
-        </Typography>
-        <div className="flex items-center gap-1.5 text-fg-secondary">
-          <Users className="h-icon-sm w-icon-sm text-icon-secondary" />
-          <Typography variant="caption" color="secondary">
-            {onlineCount}
-          </Typography>
-        </div>
-      </div>
-
       <div className="flex items-center justify-between border-b border-border-subtle bg-bg-surface-sunken px-3 py-2">
         <div className="flex items-center gap-1.5">
           <Award className="h-icon-sm w-icon-sm text-icon-warning" />
@@ -117,7 +105,6 @@ export function LiveChat({ channelUsername, currentUsername }: LiveChatProps) {
           #{channelUsername}
         </Typography>
       </div>
-
 
       <div className="flex-1 space-y-2.5 overflow-y-auto p-3">
         {messages.map((msg) => (
@@ -141,18 +128,15 @@ export function LiveChat({ channelUsername, currentUsername }: LiveChatProps) {
           onSubmit={handleSend}
           className="flex flex-col gap-2 border-t border-border-subtle p-3"
         >
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder="Send a message..."
-            maxLength={300}
-            className="h-control-md w-full rounded-input border border-border-input bg-bg-input px-3 text-xs text-fg-primary placeholder:text-fg-placeholder focus:border-border-focus focus:outline-none"
-          />
-          <div className="flex items-center justify-between">
-            <Typography variant="caption" color="tertiary">
-              Chatting as {currentUsername}
-            </Typography>
+          <div className="flex gap-2 items-center justify-between">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Send a message..."
+              maxLength={300}
+              className="h-control-md w-full rounded-input border border-border-input bg-bg-input px-3 text-xs text-fg-primary placeholder:text-fg-placeholder focus:border-border-focus focus:outline-none"
+            />
             <Button type="submit" variant="primary" size="sm">
               <Send className="h-icon-xs w-icon-xs" />
               <span>Chat</span>
