@@ -59,7 +59,7 @@ export function StreamPlayer({
   };
 
   const toggleFullscreen = () => {
-    videoRef.current?.requestFullscreen?.();
+    void videoRef.current?.requestFullscreen?.();
   };
 
   return (

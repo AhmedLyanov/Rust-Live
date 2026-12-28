@@ -2,7 +2,7 @@
 
 import crypto from "crypto";
 import { revalidatePath } from "next/cache";
-import { syncCurrentUser } from "@/entities/user";
+import { syncCurrentUser } from "@/entities/user/server";
 import { db } from "@/shared/api/db";
 
 export async function updateStreamSettings(data: {

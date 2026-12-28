@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { syncCurrentUser } from "@/entities/user";
+import { syncCurrentUser } from "@/entities/user/server";
 import { db } from "@/shared/api/db";
 
 export async function toggleFollow(targetUserId: string) {

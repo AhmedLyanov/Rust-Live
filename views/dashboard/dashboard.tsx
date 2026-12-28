@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { syncCurrentUser } from "@/entities/user";
+import { syncCurrentUser } from "@/entities/user/server";
 import { StreamSettings } from "@/widgets/stream-settings";
 
 export async function DashboardPage() {

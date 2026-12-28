@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { db } from "@/shared/api/db";
-import { syncCurrentUser } from "@/entities/user";
+import { syncCurrentUser } from "@/entities/user/server";
 import { StreamPlayer } from "@/widgets/stream-player";
 import { LiveChat } from "@/widgets/live-chat";
 

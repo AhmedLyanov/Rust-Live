@@ -3,7 +3,6 @@ import { dark } from "@clerk/ui/themes";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/widgets/header";
-import { syncCurrentUser } from "@/entities/user"
 import "@/shared/styles/globals.css";
 
 const inter = Inter({
@@ -33,7 +32,6 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  await syncCurrentUser();
   return (
     <html lang="ru" className={inter.variable}>
       <body className="flex min-h-screen flex-col bg-bg-canvas font-sans text-fg-primary antialiased">
