@@ -59,7 +59,10 @@ export async function ChannelPage({ username }: ChannelPageProps) {
           isOwnChannel={isOwnChannel}
         />
       </div>
-      <LiveChat />
+      <LiveChat
+        channelUsername={channelUser.username}
+        currentUsername={currentUser?.username ?? null}
+      />
     </main>
   );
 }
