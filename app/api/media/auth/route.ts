@@ -29,11 +29,15 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "publish") {
+      const hasCustomThumbnail = stream.thumbnailUrl?.startsWith("/thumbnails/");
+
       await db.stream.update({
         where: { id: stream.id },
         data: {
           isLive: true,
-          thumbnailUrl: `/previews/${streamKey}.jpg`,
+          ...(!hasCustomThumbnail
+            ? { thumbnailUrl: `/previews/${streamKey}.jpg` }
+            : {}),
         },
       });
     }
